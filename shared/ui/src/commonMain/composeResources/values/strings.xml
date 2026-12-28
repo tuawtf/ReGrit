@@ -121,4 +121,11 @@
     <string name="ai_test_error">Connection failed</string>
     <string name="ai_show_key">Show</string>
     <string name="ai_hide_key">Hide</string>
+    <string name="scan_tasks">Scan Tasks</string>
+    <string name="scanning_tasks">Reading tasks from image…</string>
+    <string name="scanned_tasks_title">Scanned Tasks</string>
+    <string name="add_selected_tasks">Add Selected</string>
+    <string name="ai_not_configured">Enable AI and set your API key in Settings &gt; AI</string>
+    <string name="scan_no_tasks">No tasks found in image</string>
+    <string name="scan_failed">Scan failed</string>
 </resources>

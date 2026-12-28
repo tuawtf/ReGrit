@@ -17,7 +17,11 @@
 package com.shub39.grit.shared.ui.task.ui.component
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -25,13 +29,30 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
+import com.shub39.grit.core.interfaces.SettingsDatastore
 import com.shub39.grit.core.tasks.Category
 import com.shub39.grit.core.tasks.Task
+import com.shub39.grit.shared.ui.task.scanTasksFromImage
+import grit.shared.ui.generated.resources.Res
+import grit.shared.ui.generated.resources.ai_not_configured
+import grit.shared.ui.generated.resources.scan_failed
+import grit.shared.ui.generated.resources.scan_no_tasks
+import java.io.ByteArrayOutputStream
+import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.stringResource
+import org.koin.compose.koinInject
 
 @Composable
 actual fun TaskUpsertSheet(
@@ -45,8 +66,19 @@ actual fun TaskUpsertSheet(
     isEditSheet: Boolean,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val settingsDatastore = koinInject<SettingsDatastore>()
+
+    val notConfiguredText = stringResource(Res.string.ai_not_configured)
+    val noTasksText = stringResource(Res.string.scan_no_tasks)
+    val scanFailedText = stringResource(Res.string.scan_failed)
 
     var showDateTimePicker by rememberSaveable { mutableStateOf(false) }
+    var isScanning by rememberSaveable { mutableStateOf(false) }
+    var scanError by rememberSaveable { mutableStateOf<String?>(null) }
+    var scannedTasks by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
+    var pendingPhotoUri by remember { mutableStateOf<Uri?>(null) }
+
     var notificationPermission by rememberSaveable {
         mutableStateOf(
             (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -68,6 +100,59 @@ actual fun TaskUpsertSheet(
                 Toast.makeText(context, "Notification permission denied", Toast.LENGTH_SHORT).show()
         }
 
+    val cameraLauncher =
+        rememberLauncherForActivityResult(contract = ActivityResultContracts.TakePicture()) {
+            success ->
+            val photoUri = pendingPhotoUri
+            if (!success || photoUri == null) return@rememberLauncherForActivityResult
+
+            isScanning = true
+            scanError = null
+            scannedTasks = emptyList()
+
+            scope.launch {
+                val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
+                val baseUrl = settingsDatastore.getAiBaseUrlFlow().first()
+                val apiKey = settingsDatastore.getAiApiKeyFlow().first()
+                val model = settingsDatastore.getAiModelFlow().first()
+
+                if (!aiEnabled || apiKey.isBlank()) {
+                    isScanning = false
+                    scanError = notConfiguredText
+                    return@launch
+                }
+
+                val imageBytes = readCompressedJpeg(context, photoUri)
+                if (imageBytes == null) {
+                    isScanning = false
+                    scanError = scanFailedText
+                    return@launch
+                }
+
+                val result =
+                    scanTasksFromImage(
+                        baseUrl = baseUrl,
+                        apiKey = apiKey,
+                        model = model,
+                        imageBytes = imageBytes,
+                    )
+
+                isScanning = false
+                result.fold(
+                    onSuccess = { items ->
+                        if (items.isEmpty()) {
+                            scanError = noTasksText
+                        } else {
+                            scannedTasks = items
+                        }
+                    },
+                    onFailure = { err ->
+                        scanError = "$scanFailedText: ${err.message ?: ""}".trim()
+                    },
+                )
+            }
+        }
+
     TaskUpsertSheetContent(
         task = task,
         categories = categories,
@@ -84,6 +169,63 @@ actual fun TaskUpsertSheet(
                 launcher.launch(Manifest.permission.POST_NOTIFICATIONS)
             }
         },
+        isScanning = isScanning,
+        scanError = scanError,
+        scannedTasks = scannedTasks,
+        onClearScannedTasks = {
+            scannedTasks = emptyList()
+            scanError = null
+        },
+        onScanClick = {
+            scope.launch {
+                val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
+                val apiKey = settingsDatastore.getAiApiKeyFlow().first()
+                if (!aiEnabled || apiKey.isBlank()) {
+                    scanError = notConfiguredText
+                    return@launch
+                }
+                scanError = null
+                val imageDir = File(context.cacheDir, "camera_images").apply { mkdirs() }
+                val photoFile = File(imageDir, "scan_${System.currentTimeMillis()}.jpg")
+                val uri =
+                    FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        photoFile,
+                    )
+                pendingPhotoUri = uri
+                cameraLauncher.launch(uri)
+            }
+        },
         modifier = modifier,
     )
 }
+
+private suspend fun readCompressedJpeg(context: Context, uri: Uri): ByteArray? =
+    withContext(Dispatchers.IO) {
+        runCatching {
+                val rawBytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                    ?: return@runCatching null
+                val bitmap = BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size)
+                    ?: return@runCatching null
+                val maxDim = 1600
+                val scaled =
+                    if (bitmap.width > maxDim || bitmap.height > maxDim) {
+                        val ratio = maxDim.toFloat() / maxOf(bitmap.width, bitmap.height)
+                        Bitmap.createScaledBitmap(
+                            bitmap,
+                            (bitmap.width * ratio).toInt().coerceAtLeast(1),
+                            (bitmap.height * ratio).toInt().coerceAtLeast(1),
+                            true,
+                        )
+                    } else {
+                        bitmap
+                    }
+                val out = ByteArrayOutputStream()
+                scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)
+                if (scaled !== bitmap) scaled.recycle()
+                bitmap.recycle()
+                out.toByteArray()
+            }
+            .getOrNull()
+    }

@@ -31,8 +31,13 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonShapes
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialShapes
@@ -111,6 +116,11 @@ fun TaskUpsertSheetContent(
     showDateTimePicker: Boolean,
     updateDateTimePickerVisibility: (Boolean) -> Unit,
     onPermissionRequest: () -> Unit,
+    isScanning: Boolean = false,
+    scanError: String? = null,
+    scannedTasks: List<String> = emptyList(),
+    onScanClick: (() -> Unit)? = null,
+    onClearScannedTasks: () -> Unit = {},
 ) {
     var newTask by retain(task) { mutableStateOf(task) }
 
@@ -248,9 +258,95 @@ fun TaskUpsertSheetContent(
                 },
             )
 
+            if (scanError != null) {
+                Card(
+                    shape = detachedItemShape(),
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer
+                        ),
+                ) {
+                    Text(
+                        text = scanError,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                    )
+                }
+            }
+
+            if (scannedTasks.isNotEmpty()) {
+                var selectedIndices by
+                    remember(scannedTasks) { mutableStateOf(scannedTasks.indices.toSet()) }
+
+                Card(
+                    shape = detachedItemShape(),
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+                        ),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        Text(
+                            text = stringResource(Res.string.scanned_tasks_title),
+                            style = MaterialTheme.typography.titleMedium,
+                        )
+
+                        scannedTasks.forEachIndexed { index, item ->
+                            val checked = index in selectedIndices
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Checkbox(
+                                    checked = checked,
+                                    onCheckedChange = { isChecked ->
+                                        selectedIndices =
+                                            if (isChecked) selectedIndices + index
+                                            else selectedIndices - index
+                                    },
+                                )
+                                Text(text = item, modifier = Modifier.weight(1f))
+                            }
+                        }
+
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                        ) {
+                            OutlinedButton(
+                                onClick = onClearScannedTasks,
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(text = stringResource(Res.string.cancel))
+                            }
+
+                            Button(
+                                onClick = {
+                                    scannedTasks
+                                        .filterIndexed { index, _ -> index in selectedIndices }
+                                        .forEach { title -> onUpsert(newTask.copy(title = title)) }
+                                    onDismissRequest()
+                                },
+                                enabled = selectedIndices.isNotEmpty(),
+                                modifier = Modifier.weight(1f),
+                            ) {
+                                Text(
+                                    text =
+                                        "${stringResource(Res.string.add_selected_tasks)} (${selectedIndices.size})"
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             Row(
                 modifier = Modifier.padding(bottom = 32.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (isEditSheet) {
                     OutlinedButton(
@@ -278,7 +374,8 @@ fun TaskUpsertSheetContent(
                         ),
                     modifier = Modifier.weight(1f),
                     enabled =
-                        textFieldState.text.isNotBlank() &&
+                        !isScanning &&
+                            textFieldState.text.isNotBlank() &&
                             textFieldState.text.length <= 100 &&
                             isValidDateTime &&
                             (newTask.reminder != task.reminder ||
@@ -286,6 +383,27 @@ fun TaskUpsertSheetContent(
                                 newTask.categoryId != task.categoryId),
                 ) {
                     Text(stringResource(if (isEditSheet) Res.string.save else Res.string.add_task))
+                }
+
+                if (!isEditSheet && onScanClick != null) {
+                    FilledTonalIconButton(
+                        onClick = onScanClick,
+                        enabled = !isScanning,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.size(48.dp),
+                    ) {
+                        if (isScanning) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = vectorResource(Res.drawable.camera),
+                                contentDescription = stringResource(Res.string.scan_tasks),
+                            )
+                        }
+                    }
                 }
             }
         }

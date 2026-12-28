@@ -121,4 +121,11 @@
     <string name="ai_test_error">Bağlantı başarısız</string>
     <string name="ai_show_key">Göster</string>
     <string name="ai_hide_key">Gizle</string>
+    <string name="scan_tasks">Görevleri Tara</string>
+    <string name="scanning_tasks">Görselden görevler okunuyor…</string>
+    <string name="scanned_tasks_title">Okunan Görevler</string>
+    <string name="add_selected_tasks">Seçilenleri Ekle</string>
+    <string name="ai_not_configured">Lütfen Ayarlar &gt; Yapay Zeka kısmından API anahtarını girip etkinleştirin</string>
+    <string name="scan_no_tasks">Görselde görev bulunamadı</string>
+    <string name="scan_failed">Tarama başarısız</string>
 </resources>
