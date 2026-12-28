@@ -123,29 +123,6 @@ fun RootPage(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 item {
-                    ListItem(
-                        content = { Text(text = stringResource(Res.string.grit_plus)) },
-                        colors = listItemColors(),
-                        modifier =
-                            Modifier.clip(detachedItemShape()).clickable { onNavigateToPaywall() },
-                        trailingContent = {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.arrow_forward),
-                                contentDescription = "Grit Plus",
-                            )
-                        },
-                        leadingContent = {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.grit_icon),
-                                contentDescription = null,
-                                modifier = Modifier.size(30.dp),
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        },
-                    )
-                }
-
-                item {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         ListItem(
                             content = {

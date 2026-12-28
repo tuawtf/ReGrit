@@ -65,8 +65,8 @@
     <string name="font">Font</string>
     <string name="biometric_lock">Biometric Lock</string>
     <string name="biometric_lock_desc">Use biometric authentication to unlock app</string>
-    <string name="bmc">Buy me a coffee</string>
-    <string name="bmc_desc">Support me by making a small donation</string>
+    <string name="bmc">Support the Original Creator</string>
+    <string name="bmc_desc">Donate to Shubham Gorai (shub39), the original creator of Grit</string>
     <string name="weekly_progress">Weekly Progress</string>
     <string name="overall_analytics">Overall Analytics</string>
     <string name="unlock_more_plus">Unlock more with plus</string>

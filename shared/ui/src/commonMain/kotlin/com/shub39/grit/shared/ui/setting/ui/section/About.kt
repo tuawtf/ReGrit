@@ -42,10 +42,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -57,9 +53,7 @@ import com.shub39.grit.shared.ui.components.detachedItemShape
 import com.shub39.grit.shared.ui.components.endItemShape
 import com.shub39.grit.shared.ui.components.leadingItemShape
 import com.shub39.grit.shared.ui.components.listItemColors
-import com.shub39.grit.shared.ui.components.middleItemShape
 import com.shub39.grit.shared.ui.components.pageContentPadding
-import com.shub39.grit.shared.ui.setting.ui.component.LicenseBottomSheet
 import com.shub39.grit.shared.ui.theme.flexFontEmphasis
 import com.shub39.grit.shared.ui.theme.flexFontRounded
 import grit.shared.ui.generated.resources.*
@@ -70,12 +64,6 @@ import org.jetbrains.compose.resources.vectorResource
 @Composable
 fun About(versionName: String, onNavigateBack: () -> Unit, modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
-
-    var showLicenseBottomSheet by rememberSaveable { mutableStateOf(false) }
-
-    if (showLicenseBottomSheet) {
-        LicenseBottomSheet(onDismissRequest = { showLicenseBottomSheet = false })
-    }
 
     Scaffold(
         modifier = modifier,
@@ -102,97 +90,34 @@ fun About(versionName: String, onNavigateBack: () -> Unit, modifier: Modifier = 
         ) {
             aboutApp(versionName = versionName, uriHandler = uriHandler)
             engagementLinks(uriHandler)
-            item {
-                ListItem(
-                    colors = listItemColors(),
-                    leadingContent = {
-                        Icon(
-                            imageVector = vectorResource(Res.drawable.license),
-                            contentDescription = null,
-                        )
-                    },
-                    content = { Text(text = "License") },
-                    supportingContent = { Text(text = "GPL-3.0 License") },
-                    modifier =
-                        Modifier.clip(detachedItemShape()).clickable {
-                            showLicenseBottomSheet = true
-                        },
-                )
-            }
         }
     }
 }
 
 private fun LazyListScope.engagementLinks(uriHandler: UriHandler) {
     item {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            ListItem(
-                colors = listItemColors(),
-                leadingContent = {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.buymeacoffee),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
+        ListItem(
+            colors = listItemColors(),
+            leadingContent = {
+                Icon(
+                    imageVector = vectorResource(Res.drawable.buymeacoffee),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp),
+                )
+            },
+            trailingContent = {
+                Icon(
+                    imageVector = vectorResource(Res.drawable.open_link),
+                    contentDescription = null,
+                )
+            },
+            content = { Text(text = stringResource(Res.string.bmc)) },
+            supportingContent = { Text(text = stringResource(Res.string.bmc_desc)) },
+            modifier =
+                Modifier.clip(detachedItemShape()).clickable {
+                    uriHandler.openUri("https://buymeacoffee.com/shub39")
                 },
-                trailingContent = {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.open_link),
-                        contentDescription = null,
-                    )
-                },
-                content = { Text(text = stringResource(Res.string.bmc)) },
-                supportingContent = { Text(text = stringResource(Res.string.bmc_desc)) },
-                modifier =
-                    Modifier.clip(leadingItemShape()).clickable {
-                        uriHandler.openUri("https://buymeacoffee.com/shub39")
-                    },
-            )
-            ListItem(
-                colors = listItemColors(),
-                leadingContent = {
-                    Icon(
-                        painter = painterResource(Res.drawable.github),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                },
-                trailingContent = {
-                    Icon(
-                        painter = painterResource(Res.drawable.open_link),
-                        contentDescription = null,
-                    )
-                },
-                content = { Text(text = "GitHub Sponsors") },
-                supportingContent = { Text(text = "Support me through GitHub") },
-                modifier =
-                    Modifier.clip(middleItemShape()).clickable {
-                        uriHandler.openUri("https://github.com/sponsors/shub39")
-                    },
-            )
-            ListItem(
-                colors = listItemColors(),
-                leadingContent = {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.translate),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                },
-                trailingContent = {
-                    Icon(
-                        imageVector = vectorResource(Res.drawable.open_link),
-                        contentDescription = null,
-                    )
-                },
-                content = { Text(text = stringResource(Res.string.translate)) },
-                supportingContent = { Text(text = stringResource(Res.string.translate_desc)) },
-                modifier =
-                    Modifier.clip(endItemShape()).clickable {
-                        uriHandler.openUri("https://hosted.weblate.org/engage/grit/")
-                    },
-            )
-        }
+        )
     }
 }
 
@@ -225,7 +150,7 @@ private fun LazyListScope.aboutApp(versionName: String, uriHandler: UriHandler) 
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "Grit",
+                            text = "ReGrit",
                             style =
                                 MaterialTheme.typography.headlineMedium.copy(
                                     fontFamily = flexFontRounded()
@@ -240,25 +165,14 @@ private fun LazyListScope.aboutApp(versionName: String, uriHandler: UriHandler) 
                         )
                     }
 
-                    Row {
-                        FilledTonalIconButton(
-                            onClick = { uriHandler.openUri("https://discord.gg/nxA2hgtEKf") }
-                        ) {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.discord),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
-                        FilledTonalIconButton(
-                            onClick = { uriHandler.openUri("https://github.com/shub39/Grit") }
-                        ) {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.github),
-                                contentDescription = null,
-                                modifier = Modifier.size(24.dp),
-                            )
-                        }
+                    FilledTonalIconButton(
+                        onClick = { uriHandler.openUri("https://github.com/tuawtf/ReGrit") }
+                    ) {
+                        Icon(
+                            imageVector = vectorResource(Res.drawable.github),
+                            contentDescription = null,
+                            modifier = Modifier.size(24.dp),
+                        )
                     }
                 }
             }
@@ -287,7 +201,7 @@ private fun LazyListScope.aboutApp(versionName: String, uriHandler: UriHandler) 
 
                         Column {
                             Text(
-                                text = "Shubham Gorai",
+                                text = "tuawtf",
                                 style =
                                     MaterialTheme.typography.headlineSmall.copy(
                                         fontFamily = flexFontRounded()
@@ -307,29 +221,22 @@ private fun LazyListScope.aboutApp(versionName: String, uriHandler: UriHandler) 
                         modifier = Modifier.padding(start = 80.dp, top = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        listOf(
-                                "https://github.com/shub39" to Res.drawable.github,
-                                "https://shub39.github.io/" to Res.drawable.language,
-                                "mailto:cptnshubham39+grit_app@gmail.com" to Res.drawable.email,
-                            )
-                            .forEach { pair ->
-                                FilledTonalIconButton(
-                                    onClick = { uriHandler.openUri(pair.first) },
-                                    modifier =
-                                        Modifier.size(
-                                            IconButtonDefaults.smallContainerSize(
-                                                widthOption =
-                                                    IconButtonDefaults.IconButtonWidthOption.Wide
-                                            )
-                                        ),
-                                ) {
-                                    Icon(
-                                        imageVector = vectorResource(pair.second),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(IconButtonDefaults.smallIconSize),
+                        FilledTonalIconButton(
+                            onClick = { uriHandler.openUri("https://github.com/tuawtf") },
+                            modifier =
+                                Modifier.size(
+                                    IconButtonDefaults.smallContainerSize(
+                                        widthOption =
+                                            IconButtonDefaults.IconButtonWidthOption.Wide
                                     )
-                                }
-                            }
+                                ),
+                        ) {
+                            Icon(
+                                imageVector = vectorResource(Res.drawable.github),
+                                contentDescription = null,
+                                modifier = Modifier.size(IconButtonDefaults.smallIconSize),
+                            )
+                        }
                     }
                 }
             }
