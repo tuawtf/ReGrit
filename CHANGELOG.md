@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.5.8-regrit-Beta2
+- Focused AI task scanner prompt on bulleted and numbered list items
+- Split scan intro sheet actions into **From Gallery** and **Take Photo** buttons with Android gallery picker support
+
 ## 6.5.8-regrit-Beta1
 - Moved camera scan button next to Add Task input field (auto-hides while typing)
 - Added animated scan intro bottom sheet with Start button before launching the camera
