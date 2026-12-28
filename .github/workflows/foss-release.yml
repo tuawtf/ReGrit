@@ -3,7 +3,7 @@ name: Build and Release on Github
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch: { }
 
 permissions:
