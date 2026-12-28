@@ -87,7 +87,8 @@ jobs:
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
-          make_latest: true
+          prerelease: ${{ contains(env.VERSION_NAME, 'Beta') }}
+          make_latest: ${{ !contains(env.VERSION_NAME, 'Beta') }}
           tag_name: ${{ env.VERSION_NAME }}
           name: ${{ env.VERSION_NAME }}
           body_path: commit.txt

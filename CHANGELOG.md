@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.5.8-regrit-Beta1
+- Moved camera scan button next to Add Task input field (auto-hides while typing)
+- Added animated scan intro bottom sheet with Start button before launching the camera
+
 ## 6.5.8-regrit
 - Changed package name to `com.regrit.wtf` and updated launcher icon symbol to white on `#741518`
 - Added AI Settings page (Enable AI, Base URL, API Key, Model, and Test Connection) above Look and Feel
