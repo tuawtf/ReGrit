@@ -39,6 +39,10 @@ class SettingsDatastoreImpl(private val datastore: DataStore<Preferences>) : Set
         private val biometricLockKey = booleanPreferencesKey("biometric")
         private val taskReorderKey = booleanPreferencesKey("task_reorder")
         private val compactHabitView = booleanPreferencesKey("compact_habit_view")
+        private val aiEnabledKey = booleanPreferencesKey("ai_enabled")
+        private val aiBaseUrlKey = stringPreferencesKey("ai_base_url")
+        private val aiApiKeyKey = stringPreferencesKey("ai_api_key")
+        private val aiModelKey = stringPreferencesKey("ai_model")
     }
 
     override fun getStartOfTheWeekPref(): Flow<DayOfWeek> =
@@ -102,5 +106,33 @@ class SettingsDatastoreImpl(private val datastore: DataStore<Preferences>) : Set
 
     override suspend fun setCompactView(pref: Boolean) {
         datastore.edit { prefs -> prefs[compactHabitView] = pref }
+    }
+
+    override fun getAiEnabledFlow(): Flow<Boolean> =
+        datastore.data.map { prefs -> prefs[aiEnabledKey] == true }
+
+    override suspend fun setAiEnabled(pref: Boolean) {
+        datastore.edit { prefs -> prefs[aiEnabledKey] = pref }
+    }
+
+    override fun getAiBaseUrlFlow(): Flow<String> =
+        datastore.data.map { prefs -> prefs[aiBaseUrlKey] ?: "https://api.openai.com/v1" }
+
+    override suspend fun setAiBaseUrl(url: String) {
+        datastore.edit { prefs -> prefs[aiBaseUrlKey] = url }
+    }
+
+    override fun getAiApiKeyFlow(): Flow<String> =
+        datastore.data.map { prefs -> prefs[aiApiKeyKey] ?: "" }
+
+    override suspend fun setAiApiKey(key: String) {
+        datastore.edit { prefs -> prefs[aiApiKeyKey] = key }
+    }
+
+    override fun getAiModelFlow(): Flow<String> =
+        datastore.data.map { prefs -> prefs[aiModelKey] ?: "gpt-4o-mini" }
+
+    override suspend fun setAiModel(model: String) {
+        datastore.edit { prefs -> prefs[aiModelKey] = model }
     }
 }

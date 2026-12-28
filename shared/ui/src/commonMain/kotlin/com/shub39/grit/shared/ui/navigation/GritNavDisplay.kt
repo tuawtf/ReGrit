@@ -43,6 +43,7 @@ import com.shub39.grit.shared.ui.isWidthCompact
 import com.shub39.grit.shared.ui.setting.ui.section.About
 import com.shub39.grit.shared.ui.setting.ui.section.BackupPage
 import com.shub39.grit.shared.ui.setting.ui.section.Changelog
+import com.shub39.grit.shared.ui.setting.ui.section.AiSettingsPage
 import com.shub39.grit.shared.ui.setting.ui.section.LookAndFeelPage
 import com.shub39.grit.shared.ui.setting.ui.section.RootPage
 import com.shub39.grit.shared.ui.task.ui.TasksPage
@@ -250,11 +251,24 @@ private fun EntryProviderScope<Routes>.settingsScreens(
             modifier = Modifier.background(colorScheme.background),
             state = state,
             onAction = viewModel::onAction,
+            onNavigateToAiSettings = { topLevelBackStack.add(AiSettings) },
             onNavigateToLookAndFeel = { topLevelBackStack.add(LookAndFeel) },
             onNavigateToBackup = { topLevelBackStack.add(Backup) },
             onNavigateToPaywall = { topLevelBackStack.add(Paywall) },
             onNavigateToChangelog = { topLevelBackStack.add(Changelog) },
             onNavigateToAppInfo = { topLevelBackStack.add(About) },
+        )
+    }
+
+    entry<AiSettings>(metadata = TwoPaneScene.twoPane() + horizontalTransitionMetadata()) {
+        val viewModel = koinViewModel<SettingsViewModel>()
+        val state by viewModel.state.collectAsStateWithLifecycle()
+
+        AiSettingsPage(
+            state = state,
+            onAction = viewModel::onAction,
+            onNavigateBack = { topLevelBackStack.removeLast() },
+            modifier = Modifier.background(colorScheme.background),
         )
     }
 

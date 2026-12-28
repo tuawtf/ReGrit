@@ -48,4 +48,20 @@ interface SettingsDatastore {
     fun getCompactViewPref(): Flow<Boolean>
 
     suspend fun setCompactView(pref: Boolean)
+
+    fun getAiEnabledFlow(): Flow<Boolean>
+
+    suspend fun setAiEnabled(pref: Boolean)
+
+    fun getAiBaseUrlFlow(): Flow<String>
+
+    suspend fun setAiBaseUrl(url: String)
+
+    fun getAiApiKeyFlow(): Flow<String>
+
+    suspend fun setAiApiKey(key: String)
+
+    fun getAiModelFlow(): Flow<String>
+
+    suspend fun setAiModel(model: String)
 }

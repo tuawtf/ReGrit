@@ -53,4 +53,16 @@ sealed interface SettingsAction {
     data class ChangeMaterialYou(val pref: Boolean) : SettingsAction
 
     data class ChangeBiometricLock(val pref: Boolean) : SettingsAction
+
+    data class ChangeAiEnabled(val pref: Boolean) : SettingsAction
+
+    data class ChangeAiBaseUrl(val url: String) : SettingsAction
+
+    data class ChangeAiApiKey(val key: String) : SettingsAction
+
+    data class ChangeAiModel(val model: String) : SettingsAction
+
+    data object TestAiConnection : SettingsAction
+
+    data object ResetAiTestState : SettingsAction
 }

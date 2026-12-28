@@ -108,4 +108,17 @@
     <string name="time_morning">Morning</string>
     <string name="time_afternoon">Afternoon</string>
     <string name="time_evening">Evening</string>
+    <string name="ai">AI</string>
+    <string name="ai_desc">API key, base URL, and model settings</string>
+    <string name="ai_enable">Enable AI</string>
+    <string name="ai_enable_desc">Use AI features with your own provider</string>
+    <string name="ai_base_url">Base URL</string>
+    <string name="ai_api_key">API Key</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_test_connection">Test Connection</string>
+    <string name="ai_testing">Testing…</string>
+    <string name="ai_test_success">Connection successful</string>
+    <string name="ai_test_error">Connection failed</string>
+    <string name="ai_show_key">Show</string>
+    <string name="ai_hide_key">Hide</string>
 </resources>

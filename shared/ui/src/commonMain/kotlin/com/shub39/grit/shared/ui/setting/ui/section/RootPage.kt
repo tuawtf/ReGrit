@@ -76,6 +76,7 @@ fun RootPage(
     modifier: Modifier = Modifier,
     state: SettingsState,
     onAction: (SettingsAction) -> Unit,
+    onNavigateToAiSettings: () -> Unit,
     onNavigateToLookAndFeel: () -> Unit,
     onNavigateToBackup: () -> Unit,
     onNavigateToPaywall: () -> Unit,
@@ -256,6 +257,28 @@ fun RootPage(
                         ListItem(
                             modifier =
                                 Modifier.clip(leadingItemShape()).clickable {
+                                    onNavigateToAiSettings()
+                                },
+                            content = { Text(text = stringResource(Res.string.ai)) },
+                            supportingContent = { Text(text = stringResource(Res.string.ai_desc)) },
+                            trailingContent = {
+                                Icon(
+                                    imageVector = vectorResource(Res.drawable.arrow_forward),
+                                    contentDescription = "Navigate",
+                                )
+                            },
+                            leadingContent = {
+                                Icon(
+                                    imageVector = vectorResource(Res.drawable.ai),
+                                    contentDescription = "AI",
+                                )
+                            },
+                            colors = listItemColors(),
+                        )
+
+                        ListItem(
+                            modifier =
+                                Modifier.clip(middleItemShape()).clickable {
                                     onNavigateToLookAndFeel()
                                 },
                             content = { Text(text = stringResource(Res.string.look_and_feel)) },
@@ -312,7 +335,7 @@ fun RootPage(
                                 )
                             },
                             supportingContent = {
-                                Text(text = "Grit ${state.currentVersion ?: "x.x.x"}")
+                                Text(text = "ReGrit ${state.currentVersion ?: "x.x.x"}")
                             },
                             trailingContent = {
                                 Icon(
@@ -367,6 +390,7 @@ private fun Preview() {
     RootPage(
         state = SettingsState(),
         onAction = {},
+        onNavigateToAiSettings = {},
         onNavigateToLookAndFeel = {},
         onNavigateToBackup = {},
         onNavigateToPaywall = {},

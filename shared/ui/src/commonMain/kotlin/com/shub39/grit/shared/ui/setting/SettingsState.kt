@@ -39,7 +39,24 @@ data class SettingsState(
     val startingPage: Sections = Sections.TASKS,
     val isBiometricLockOn: Boolean? = null,
     val isBiometricLockAvailable: Boolean = false,
+    val aiEnabled: Boolean = false,
+    val aiBaseUrl: String = "https://api.openai.com/v1",
+    val aiApiKey: String = "",
+    val aiModel: String = "gpt-4o-mini",
+    val aiTestState: AiTestState = AiTestState.Idle,
 )
+
+@Stable
+@Immutable
+sealed interface AiTestState {
+    data object Idle : AiTestState
+
+    data object Testing : AiTestState
+
+    data class Success(val message: String) : AiTestState
+
+    data class Error(val message: String) : AiTestState
+}
 
 @Stable
 @Immutable

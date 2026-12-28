@@ -25,9 +25,11 @@ import com.shub39.grit.core.interfaces.SettingsDatastore
 import com.shub39.grit.core.interfaces.ThemeDatastore
 import com.shub39.grit.core.settings.backup.ExportRepo
 import com.shub39.grit.core.settings.backup.RestoreRepo
+import com.shub39.grit.shared.ui.setting.AiTestState
 import com.shub39.grit.shared.ui.setting.BackupState
 import com.shub39.grit.shared.ui.setting.SettingsAction
 import com.shub39.grit.shared.ui.setting.SettingsState
+import com.shub39.grit.shared.ui.setting.testAiConnection
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -128,6 +130,49 @@ class SettingsViewModel(
                 is ChangeBiometricLock -> settingsDatastore.setBiometricPref(action.pref)
 
                 is ChangeReorderTasks -> settingsDatastore.setTaskReorderPref(action.pref)
+
+                is SettingsAction.ChangeAiEnabled -> settingsDatastore.setAiEnabled(action.pref)
+
+                is SettingsAction.ChangeAiBaseUrl -> {
+                    settingsDatastore.setAiBaseUrl(action.url)
+                    _state.update { it.copy(aiTestState = AiTestState.Idle) }
+                }
+
+                is SettingsAction.ChangeAiApiKey -> {
+                    settingsDatastore.setAiApiKey(action.key)
+                    _state.update { it.copy(aiTestState = AiTestState.Idle) }
+                }
+
+                is SettingsAction.ChangeAiModel -> {
+                    settingsDatastore.setAiModel(action.model)
+                    _state.update { it.copy(aiTestState = AiTestState.Idle) }
+                }
+
+                SettingsAction.TestAiConnection -> {
+                    val current = _state.value
+                    _state.update { it.copy(aiTestState = AiTestState.Testing) }
+                    val result =
+                        testAiConnection(
+                            baseUrl = current.aiBaseUrl,
+                            apiKey = current.aiApiKey,
+                            model = current.aiModel,
+                        )
+                    _state.update {
+                        it.copy(
+                            aiTestState =
+                                result.fold(
+                                    onSuccess = { msg -> AiTestState.Success(msg) },
+                                    onFailure = { err ->
+                                        AiTestState.Error(err.message ?: "Error")
+                                    },
+                                )
+                        )
+                    }
+                }
+
+                SettingsAction.ResetAiTestState -> {
+                    _state.update { it.copy(aiTestState = AiTestState.Idle) }
+                }
             }
         }
     }
@@ -222,6 +267,26 @@ class SettingsViewModel(
                 settingsDatastore
                     .getBiometricLockPref()
                     .onEach { flow -> _state.update { it.copy(isBiometricLockOn = flow) } }
+                    .launchIn(this)
+
+                settingsDatastore
+                    .getAiEnabledFlow()
+                    .onEach { flow -> _state.update { it.copy(aiEnabled = flow) } }
+                    .launchIn(this)
+
+                settingsDatastore
+                    .getAiBaseUrlFlow()
+                    .onEach { flow -> _state.update { it.copy(aiBaseUrl = flow) } }
+                    .launchIn(this)
+
+                settingsDatastore
+                    .getAiApiKeyFlow()
+                    .onEach { flow -> _state.update { it.copy(aiApiKey = flow) } }
+                    .launchIn(this)
+
+                settingsDatastore
+                    .getAiModelFlow()
+                    .onEach { flow -> _state.update { it.copy(aiModel = flow) } }
                     .launchIn(this)
             }
         }

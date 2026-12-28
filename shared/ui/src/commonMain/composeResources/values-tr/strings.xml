@@ -108,4 +108,17 @@
     <string name="time_morning">Sabah</string>
     <string name="time_afternoon">Öğlen</string>
     <string name="time_evening">Akşam</string>
+    <string name="ai">Yapay Zeka</string>
+    <string name="ai_desc">API anahtarı, Base URL ve model ayarları</string>
+    <string name="ai_enable">Yapay Zekayı Etkinleştir</string>
+    <string name="ai_enable_desc">Kendi sağlayıcınızla yapay zeka özelliklerini kullanın</string>
+    <string name="ai_base_url">Base URL</string>
+    <string name="ai_api_key">API Anahtarı</string>
+    <string name="ai_model">Model</string>
+    <string name="ai_test_connection">Bağlantıyı Test Et</string>
+    <string name="ai_testing">Test ediliyor…</string>
+    <string name="ai_test_success">Bağlantı başarılı</string>
+    <string name="ai_test_error">Bağlantı başarısız</string>
+    <string name="ai_show_key">Göster</string>
+    <string name="ai_hide_key">Gizle</string>
 </resources>
