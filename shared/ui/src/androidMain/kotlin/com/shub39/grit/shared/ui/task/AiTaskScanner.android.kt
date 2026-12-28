@@ -33,7 +33,10 @@ actual suspend fun scanTasksFromImage(
 
             val base64Image = Base64.encodeToString(imageBytes, Base64.NO_WRAP)
             val prompt =
-                "Read all handwritten or printed task/todo items from this image. " +
+                "Look at this image and focus specifically on list/bullet items marked with symbols " +
+                    "such as dots (•), asterisks/stars (*, ★), dashes (-), arrows (→), checkboxes ([ ]), " +
+                    "or numbering (1., 1)). Ignore page titles, dates, headers, or unrelated notes, and " +
+                    "extract ONLY those bulleted/listed task items without the bullet symbols. " +
                     "Return ONLY a JSON array of short task strings in the same language as the image, " +
                     "for example [\"Task 1\", \"Task 2\"]. Do not include markdown formatting or extra text."
 
