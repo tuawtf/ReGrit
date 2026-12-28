@@ -16,6 +16,12 @@
  */
 package com.shub39.grit.shared.ui.task.ui.component
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -201,21 +207,55 @@ fun TaskUpsertSheetContent(
                 keyboardController?.show()
             }
 
-            OutlinedTextField(
-                state = textFieldState,
-                shape = MaterialTheme.shapes.medium,
-                placeholder = { Text(text = stringResource(Res.string.add_task)) },
-                keyboardOptions =
-                    KeyboardOptions.Default.copy(
-                        capitalization = KeyboardCapitalization.Sentences,
-                        imeAction = ImeAction.None,
-                    ),
-                onKeyboardAction = { defaultAction ->
-                    textFieldState.edit { append("\n") }
-                    defaultAction()
-                },
-                modifier = Modifier.fillMaxWidth().focusRequester(focusRequester),
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth().animateContentSize(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedTextField(
+                    state = textFieldState,
+                    shape = MaterialTheme.shapes.medium,
+                    placeholder = { Text(text = stringResource(Res.string.add_task)) },
+                    keyboardOptions =
+                        KeyboardOptions.Default.copy(
+                            capitalization = KeyboardCapitalization.Sentences,
+                            imeAction = ImeAction.None,
+                        ),
+                    onKeyboardAction = { defaultAction ->
+                        textFieldState.edit { append("\n") }
+                        defaultAction()
+                    },
+                    modifier = Modifier.weight(1f).focusRequester(focusRequester),
+                )
+
+                AnimatedVisibility(
+                    visible =
+                        !isEditSheet &&
+                            onScanClick != null &&
+                            (textFieldState.text.isEmpty() || isScanning),
+                    enter = fadeIn() + expandHorizontally(),
+                    exit = fadeOut() + shrinkHorizontally(),
+                ) {
+                    FilledTonalIconButton(
+                        onClick = { onScanClick?.invoke() },
+                        enabled = !isScanning,
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier.size(56.dp),
+                    ) {
+                        if (isScanning) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(22.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = vectorResource(Res.drawable.camera),
+                                contentDescription = stringResource(Res.string.scan_tasks),
+                            )
+                        }
+                    }
+                }
+            }
 
             ListItem(
                 modifier = Modifier.clip(detachedItemShape()),
@@ -383,27 +423,6 @@ fun TaskUpsertSheetContent(
                                 newTask.categoryId != task.categoryId),
                 ) {
                     Text(stringResource(if (isEditSheet) Res.string.save else Res.string.add_task))
-                }
-
-                if (!isEditSheet && onScanClick != null) {
-                    FilledTonalIconButton(
-                        onClick = onScanClick,
-                        enabled = !isScanning,
-                        shape = MaterialTheme.shapes.medium,
-                        modifier = Modifier.size(48.dp),
-                    ) {
-                        if (isScanning) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(20.dp),
-                                strokeWidth = 2.dp,
-                            )
-                        } else {
-                            Icon(
-                                imageVector = vectorResource(Res.drawable.camera),
-                                contentDescription = stringResource(Res.string.scan_tasks),
-                            )
-                        }
-                    }
                 }
             }
         }
