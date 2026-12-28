@@ -47,7 +47,7 @@ jobs:
           
           sed -n "/## ${VERSION}/, /## [0-9]/p" ${CHANGELOG_FILE} | \
           sed '1d;$d' | \
-          grep -v '^# Changelog' > ${OUTPUT_FILE}
+          { grep -v '^# Changelog' || true; } > ${OUTPUT_FILE}
           
           if [ ! -s "${OUTPUT_FILE}" ]; then
             echo "::warning file=${CHANGELOG_FILE}::Could not find changelog for version ${VERSION}. commit.txt will be empty."

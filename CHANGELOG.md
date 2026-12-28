@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.5.7-regrit
+- Added Time of Day selector (*Anytime / Morning / Afternoon / Evening*) for habits
+- Customized app name, launcher icon background, Settings, and About screen for ReGrit
+
 ## 6.5.7
 - Fixed Janky Task List #348
 - Removed Progressive Blur UI elements. It will be readded when it's stable to use
