@@ -49,20 +49,3 @@ jobs:
         with:
           name: foss-beta.apk
           path: androidApp/build/outputs/**/*.apk
-
-      - name: Upload APK to Discord
-        shell: bash
-        env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: |
-          APK_PATH=$(find androidApp/build/outputs -name "*.apk" -print -quit)
-
-          if [ -z "$APK_PATH" ]; then
-            echo "Error: No APK file found in the build outputs directory."
-            exit 1
-          fi
-          
-          payload=$(node -e 'console.log(JSON.stringify({content: `New Grit beta **${process.env.VERSION}**\n${process.env.COMMIT}`}))')
-          curl -F "payload_json=${payload}" \
-          -F "grit_beta=@${APK_PATH}" \
-          "${WEBHOOK}"
