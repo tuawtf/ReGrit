@@ -1,19 +1,19 @@
 # ReGrit
 
-**ReGrit**, [shub39/Grit](https://github.com/shub39/Grit) projesinin kişisel ihtiyaçlarıma ve kullanım alışkanlıklarıma göre özelleştirilmiş bir sürümüdür.
+**ReGrit** is a personally customized version of [shub39/Grit](https://github.com/shub39/Grit), tailored to my own workflow and preferences.
 
-## Ana Kaynak ve Teşekkür
+## Upstream Source & Acknowledgements
 
-Bu proje, **Shubham Gorai ([shub39](https://github.com/shub39))** tarafından geliştirilen açık kaynaklı **[Grit](https://github.com/shub39/Grit)** uygulaması temel alınarak oluşturulmuştur. Böyle sade, şık ve kullanışlı bir yapılacaklar listesi ve alışkanlık takip uygulaması geliştirdiği ve açık kaynak olarak paylaştığı için **shub39**'a teşekkür ederim.
+This project is based on the open-source **[Grit](https://github.com/shub39/Grit)** app created by **Shubham Gorai ([shub39](https://github.com/shub39))**. Thank you to **shub39** for building and open-sourcing such a clean and practical todo list and habit tracker.
 
-- Orijinal Repo: https://github.com/shub39/Grit
-- Lisans: GNU General Public License v3.0 ([LICENSE](LICENSE))
+- Upstream Repository: https://github.com/shub39/Grit
+- License: GNU General Public License v3.0 ([LICENSE](LICENSE))
 
-## Orijinal Projeden Farkları
+## Differences from Upstream
 
-- **Alışkanlıklar için "Günün Saati" seçimi:** Alışkanlık ekleme/düzenleme ekranına *Herhangi / Sabah / Öğlen / Akşam* seçenekleri eklendi ve seçilen zaman dilimi alışkanlık kartında gösterilir hale getirildi.
+- **Time of Day selector for habits:** Added *Anytime / Morning / Afternoon / Evening* options to the habit add/edit sheet, with the selected time of day displayed on the habit card.
 
-## Derleme
+## Building
 
 ```bash
 ./gradlew :androidApp:assembleFossDebug
