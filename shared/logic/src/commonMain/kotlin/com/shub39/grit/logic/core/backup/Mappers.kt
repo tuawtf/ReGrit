@@ -47,6 +47,7 @@ fun Habit.toHabitSchema(): HabitSchema {
         targetValue = targetValue,
         targetUnit = targetUnit,
         categoryId = categoryId,
+        timeOfDay = Converters.timeOfDayToString(timeOfDay),
     )
 }
 
@@ -64,6 +65,7 @@ fun HabitSchema.toHabit(): Habit {
         targetValue = targetValue,
         targetUnit = targetUnit,
         categoryId = categoryId,
+        timeOfDay = Converters.timeOfDayFromString(timeOfDay),
     )
 }
 

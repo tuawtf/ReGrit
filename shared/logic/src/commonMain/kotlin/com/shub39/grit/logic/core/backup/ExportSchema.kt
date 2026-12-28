@@ -44,6 +44,7 @@ data class HabitSchema(
     val targetValue: Double = 0.0,
     val targetUnit: String = "",
     val categoryId: Long? = null,
+    val timeOfDay: String = "ANYTIME",
 )
 
 @Serializable

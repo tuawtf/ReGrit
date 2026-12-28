@@ -43,7 +43,7 @@ abstract class HabitDatabase : RoomDatabase() {
     abstract fun habitCategoryDao(): HabitCategoryDao
 
     companion {
-        const val SCHEMA_VERSION = 7
+        const val SCHEMA_VERSION = 8
         const val DB_NAME = "habit_database"
 
         val migrate_3_4 =
@@ -84,6 +84,15 @@ abstract class HabitDatabase : RoomDatabase() {
                     connection.execSQL(
                         "CREATE INDEX IF NOT EXISTS index_habit_index_category_id " +
                             "ON habit_index(category_id)"
+                    )
+                }
+            }
+
+        val migrate_7_8 =
+            object : Migration(7, 8) {
+                override suspend fun migrate(connection: SQLiteConnection) {
+                    connection.execSQL(
+                        "ALTER TABLE habit_index ADD COLUMN time_of_day TEXT NOT NULL DEFAULT 'ANYTIME'"
                     )
                 }
             }

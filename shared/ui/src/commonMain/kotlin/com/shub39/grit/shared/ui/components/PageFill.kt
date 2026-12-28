@@ -24,9 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun PageFill(
-    modifier: Modifier = Modifier,
-    content: @Composable (BoxScope.() -> Unit),
-) {
+fun PageFill(modifier: Modifier = Modifier, content: @Composable (BoxScope.() -> Unit)) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center, content = content)
 }

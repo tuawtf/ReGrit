@@ -73,9 +73,7 @@ internal fun HabitsListContent(
         rememberReorderableLazyListState(lazyListState) { from, to ->
             onAction(HabitsAction.OnTransientHabitReorder(from.index, to.index))
         }
-    var showMeasuredHabitStatusAddDialog: AddMeasuredHabitStatus? by retain {
-        mutableStateOf(null)
-    }
+    var showMeasuredHabitStatusAddDialog: AddMeasuredHabitStatus? by retain { mutableStateOf(null) }
 
     Column(modifier = modifier) {
         LazyColumn(

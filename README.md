@@ -1,55 +1,29 @@
-![](fastlane/metadata/android/en-US/images/featureGraphic.png)
+# ReGrit
 
-[<img alt="Get it on Google Play" src="badges/playstore.png" width="180px">](https://play.google.com/store/apps/details?id=com.shub39.grit)
-[<img alt="Get it on github" src="badges/github.png" width="180px">](https://github.com/shub39/Grit/releases)
+**ReGrit**, [shub39/Grit](https://github.com/shub39/Grit) projesinin kişisel ihtiyaçlarıma ve kullanım alışkanlıklarıma göre özelleştirilmiş bir sürümüdür.
 
-# Screenshots
+## Ana Kaynak ve Teşekkür
 
-## Phone
-| ![Image 1](fastlane/metadata/android/en-US/images/phoneScreenshots/1.png) | ![Image 2](fastlane/metadata/android/en-US/images/phoneScreenshots/2.png) |
-|:-------------------------------------------------------------------------:|:-------------------------------------------------------------------------:|
-| ![Image 3](fastlane/metadata/android/en-US/images/phoneScreenshots/3.png) | ![Image 4](fastlane/metadata/android/en-US/images/phoneScreenshots/4.png) |
+Bu proje, **Shubham Gorai ([shub39](https://github.com/shub39))** tarafından geliştirilen açık kaynaklı **[Grit](https://github.com/shub39/Grit)** uygulaması temel alınarak oluşturulmuştur. Böyle sade, şık ve kullanışlı bir yapılacaklar listesi ve alışkanlık takip uygulaması geliştirdiği ve açık kaynak olarak paylaştığı için **shub39**'a teşekkür ederim.
 
-## Tablets and Desktop
-| ![Image 1](fastlane/metadata/android/en-US/images/phoneScreenshots/7.png) | ![Image 2](fastlane/metadata/android/en-US/images/phoneScreenshots/8.png)  |
-|:-------------------------------------------------------------------------:|:--------------------------------------------------------------------------:|
-| ![Image 3](fastlane/metadata/android/en-US/images/phoneScreenshots/9.png) | ![Image 4](fastlane/metadata/android/en-US/images/phoneScreenshots/10.png) |
+- Orijinal Repo: https://github.com/shub39/Grit
+- Lisans: GNU General Public License v3.0 ([LICENSE](LICENSE))
 
-Check out planned changes in [RoadMap](https://github.com/shub39/Grit/discussions/66)
+## Orijinal Projeden Farkları
 
-# Motivation 
+Bu repoda orijinal **Grit** uygulamasına ek olarak aşağıdaki özelleştirmeler yapılmıştır:
 
-There are plenty of todo list and habit tracker apps for android. Some have the features I love 
-while some have good UI design. While learning android I made this app for myself that brings 
-together all the features that I like keeping everything simple. I eventually want to turn this app 
-into a productivity hub with many social features like progress sharing in the form of beautiful 
-cards.
+- **Alışkanlık Ekleme/Düzenleme Menüsüne "Günün Saati" Seçeneği Eklendi:**
+  Alışkanlık oluştururken veya düzenlerken alışkanlığın günün hangi zaman diliminde yapılacağını seçebilmek için *Herhangi / Sabah / Öğlen / Akşam* (*Anytime / Morning / Afternoon / Evening*) buton grubu eklendi.
+- **Alışkanlık Kartlarında Zaman Dilimi Gösterimi:**
+  Seçilen zaman dilimi (`Herhangi` dışında bir değer seçildiğinde), alışkanlık kartının alt bilgisinde (varsa hatırlatıcı saatiyle birlikte) gösteriliyor.
+- **Veritabanı ve Yedekleme Desteği:**
+  Seçilen zaman diliminin kalıcı olarak saklanabilmesi için `Habit` modeli, Room veritabanı şeması (v7 → v8 migrasyonu) ve yedekleme/geri yükleme şeması güncellendi.
+- **Türkçe ve İngilizce Dil Desteği:**
+  Yeni eklenen zaman dilimi seçenekleri için Türkçe ve İngilizce metin kaynakları (`strings.xml`) eklendi.
 
-## Translations
+## Derleme
 
-Translations are done via weblate, you can contribute there!
-[<img src="https://hosted.weblate.org/widget/grit/multi-auto.svg" alt="Translation status" />](https://hosted.weblate.org/engage/grit/)
-[<img src="https://hosted.weblate.org/widget/grit/287x66-grey.png" alt="Translation status" />](https://hosted.weblate.org/engage/grit/)
-
-# Inspiration and Tech used
-
-- [Loop Habit Tracker](https://github.com/iSoron/uhabits)
-- Kotlin and Jetpack Compose 🖤
-- Compose Multiplatform and Kotlin wasm for the Web Demo
-- [Compose Reorderable](https://github.com/Calvin-LL/Reorderable)
-- [MaterialKolor](https://github.com/jordond/MaterialKolor)
-- [ColorPicker Compose](https://github.com/skydoves/colorpicker-compose)
-- [Compose Calendar](https://github.com/boguszpawlowski/ComposeCalendar)
-- [Revenuecat Android SDK](https://github.com/RevenueCat/purchases-android)
-
-# Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct, and the process for 
-submitting pull requests.
-
-# Security
-
-SHA-256 fingerprint for the signing certificate used for github releases
-```text
-0F:E1:B9:F4:4A:4D:B9:7E:C5:09:48:F5:18:9F:6B:43:00:71:6C:C6:D4:84:3F:56:98:D6:14:A2:15:2E:21:88
+```bash
+./gradlew :androidApp:assembleFossDebug
 ```

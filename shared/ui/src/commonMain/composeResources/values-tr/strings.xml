@@ -103,4 +103,9 @@
     <string name="all">Hepsi</string>
     <string name="today">Bugün</string>
     <string name="delete_habit_category">Emin misiniz? Bu kategorideki tüm alışkanlıkların silinecek</string>
+    <string name="time_of_day">Günün Saati</string>
+    <string name="time_anytime">Herhangi</string>
+    <string name="time_morning">Sabah</string>
+    <string name="time_afternoon">Öğlen</string>
+    <string name="time_evening">Akşam</string>
 </resources>

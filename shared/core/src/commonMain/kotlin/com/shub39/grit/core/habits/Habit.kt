@@ -21,6 +21,14 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.serialization.Serializable
 
 @Serializable
+enum class HabitTimeOfDay {
+    ANYTIME,
+    MORNING,
+    AFTERNOON,
+    EVENING,
+}
+
+@Serializable
 data class Habit(
     val id: Long = 0,
     val title: String,
@@ -32,4 +40,5 @@ data class Habit(
     val targetValue: Double = 0.0,
     val targetUnit: String = "",
     val categoryId: Long? = null,
+    val timeOfDay: HabitTimeOfDay = HabitTimeOfDay.ANYTIME,
 )

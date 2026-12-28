@@ -20,5 +20,5 @@ enum class WeeklyTimePeriod {
     MONTHS_2,
     MONTHS_4,
     MONTHS_8,
-    YEARS_1;
+    YEARS_1,
 }

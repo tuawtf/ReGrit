@@ -17,6 +17,7 @@
 package com.shub39.grit.logic.core
 
 import androidx.room3.ColumnTypeConverter
+import com.shub39.grit.core.habits.HabitTimeOfDay
 import kotlin.time.Instant
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
@@ -66,5 +67,15 @@ object Converters {
     @ColumnTypeConverter
     fun dayToTimestamp(date: LocalDate): Long {
         return date.toEpochDays()
+    }
+
+    @ColumnTypeConverter
+    fun timeOfDayToString(value: HabitTimeOfDay): String {
+        return value.name
+    }
+
+    @ColumnTypeConverter
+    fun timeOfDayFromString(value: String): HabitTimeOfDay {
+        return HabitTimeOfDay.entries.find { it.name == value } ?: HabitTimeOfDay.ANYTIME
     }
 }

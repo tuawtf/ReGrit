@@ -103,4 +103,9 @@
     <string name="measure_able">Measurable</string>
     <string name="add_status">Add Status</string>
     <string name="targets">Targets</string>
+    <string name="time_of_day">Time of Day</string>
+    <string name="time_anytime">Anytime</string>
+    <string name="time_morning">Morning</string>
+    <string name="time_afternoon">Afternoon</string>
+    <string name="time_evening">Evening</string>
 </resources>

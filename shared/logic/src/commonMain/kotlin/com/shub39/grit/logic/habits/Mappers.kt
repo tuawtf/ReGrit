@@ -35,6 +35,7 @@ fun HabitEntity.toHabit(): Habit {
         targetValue = targetValue,
         targetUnit = targetUnit,
         categoryId = categoryId,
+        timeOfDay = timeOfDay,
     )
 }
 
@@ -54,6 +55,7 @@ fun Habit.toHabitEntity(): HabitEntity {
         targetValue = targetValue,
         targetUnit = targetUnit,
         categoryId = categoryId,
+        timeOfDay = timeOfDay,
     )
 }
 

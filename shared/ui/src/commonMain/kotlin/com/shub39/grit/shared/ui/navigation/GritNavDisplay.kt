@@ -102,8 +102,7 @@ fun GritNavDisplay(
                 NavDisplay(
                     backStack = topLevelBackStack.backStack,
                     sharedTransitionScope = this,
-                    sceneDecoratorStrategies =
-                        listOf(responsiveNavigationSceneDecoratorStrategy),
+                    sceneDecoratorStrategies = listOf(responsiveNavigationSceneDecoratorStrategy),
                     sceneStrategies = listOf(twoPaneSceneStrategy, listDetailSceneStrategy),
                     onBack = { topLevelBackStack.removeLast() },
                     entryProvider =
@@ -203,12 +202,12 @@ private fun EntryProviderScope<Routes>.habitsScreens(
     entry<OverallAnalytics>(
         metadata =
             TwoPaneScene.twoPane() +
-                    ListDetailScene.detailPane() +
-                    if (isExpanded) {
-                        horizontalTransitionMetadata()
-                    } else {
-                        verticalTransitionMetadata()
-                    }
+                ListDetailScene.detailPane() +
+                if (isExpanded) {
+                    horizontalTransitionMetadata()
+                } else {
+                    verticalTransitionMetadata()
+                }
     ) {
         val viewModel = koinViewModel<HabitViewModel>()
         val state by viewModel.state.collectAsStateWithLifecycle()

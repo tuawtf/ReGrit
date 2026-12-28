@@ -20,6 +20,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -44,9 +45,11 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.shub39.grit.core.habits.Habit
 import com.shub39.grit.core.habits.HabitCategory
+import com.shub39.grit.core.habits.HabitTimeOfDay
 import com.shub39.grit.core.toFormattedString
 import com.shub39.grit.shared.ui.components.ExpressiveSwitch
 import com.shub39.grit.shared.ui.components.ListSelect
@@ -71,6 +74,14 @@ private fun HabitType.toStringRes(): StringResource =
     when (this) {
         HabitType.YES_NO -> Res.string.yes_or_no
         HabitType.MEASURE_ABLE -> Res.string.measure_able
+    }
+
+internal fun HabitTimeOfDay.toStringRes(): StringResource =
+    when (this) {
+        HabitTimeOfDay.ANYTIME -> Res.string.time_anytime
+        HabitTimeOfDay.MORNING -> Res.string.time_morning
+        HabitTimeOfDay.AFTERNOON -> Res.string.time_afternoon
+        HabitTimeOfDay.EVENING -> Res.string.time_evening
     }
 
 @Composable
@@ -201,6 +212,52 @@ internal fun HabitUpsertFields(
                 labelProvider = { Text(text = stringResource(it.toStringRes())) },
                 modifier = Modifier.padding(16.dp),
             )
+        }
+    }
+
+    Card(
+        shape = middleItemShape(),
+        colors =
+            CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.time_of_day),
+                style = MaterialTheme.typography.titleMedium,
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement =
+                    Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
+            ) {
+                val timeOptions = HabitTimeOfDay.entries
+                timeOptions.forEachIndexed { index, option ->
+                    FilledTonalToggleButton(
+                        checked = newHabit.timeOfDay == option,
+                        onCheckedChange = { updateHabit(newHabit.copy(timeOfDay = option)) },
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 4.dp),
+                        shapes =
+                            when (index) {
+                                0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                                timeOptions.lastIndex ->
+                                    ButtonGroupDefaults.connectedTrailingButtonShapes()
+                                else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                            },
+                        content = {
+                            Text(
+                                text = stringResource(option.toStringRes()),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                    )
+                }
+            }
         }
     }
 

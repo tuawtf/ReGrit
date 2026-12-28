@@ -20,6 +20,7 @@ import androidx.room3.ColumnInfo
 import androidx.room3.Entity
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
+import com.shub39.grit.core.habits.HabitTimeOfDay
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDateTime
 
@@ -35,4 +36,6 @@ data class HabitEntity(
     @ColumnInfo(name = "target_value", defaultValue = "0.0") val targetValue: Double = 0.0,
     @ColumnInfo(name = "target_unit", defaultValue = "''") val targetUnit: String = "",
     @ColumnInfo(name = "category_id") val categoryId: Long? = null,
+    @ColumnInfo(name = "time_of_day", defaultValue = "'ANYTIME'")
+    val timeOfDay: HabitTimeOfDay = HabitTimeOfDay.ANYTIME,
 )

@@ -62,6 +62,7 @@ import com.kizitonwose.calendar.compose.weekcalendar.rememberWeekCalendarState
 import com.kizitonwose.calendar.core.minusDays
 import com.kizitonwose.calendar.core.plusDays
 import com.shub39.grit.core.habits.Habit
+import com.shub39.grit.core.habits.HabitTimeOfDay
 import com.shub39.grit.core.habits.HabitWithAnalytics
 import com.shub39.grit.core.habits.isMeasurable
 import com.shub39.grit.core.habits.statusByDate
@@ -72,6 +73,7 @@ import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.minus
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
@@ -190,11 +192,23 @@ fun HabitCard(
                 }
             },
             supportingContent = {
-                if (habitWithAnalytics.habit.reminder) {
-                    Text(
-                        text = habitWithAnalytics.habit.time.time.toFormattedString(is24Hr),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
+                val timeOfDayLabel =
+                    if (habitWithAnalytics.habit.timeOfDay != HabitTimeOfDay.ANYTIME) {
+                        stringResource(habitWithAnalytics.habit.timeOfDay.toStringRes())
+                    } else {
+                        null
+                    }
+                val reminderLabel =
+                    if (habitWithAnalytics.habit.reminder) {
+                        habitWithAnalytics.habit.time.time.toFormattedString(is24Hr)
+                    } else {
+                        null
+                    }
+                val supportingText =
+                    listOfNotNull(timeOfDayLabel, reminderLabel).joinToString(" • ")
+
+                if (supportingText.isNotEmpty()) {
+                    Text(text = supportingText, style = MaterialTheme.typography.labelMedium)
                 }
             },
             trailingContent = {
