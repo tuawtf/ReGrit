@@ -24,7 +24,7 @@ plugins {
     alias(libs.plugins.koin.compiler)
 }
 
-val appName = "Grit"
+val appName = "ReGrit"
 val appVersionCode = 6571
 val appVersionName = "6.5.7-regrit"
 
