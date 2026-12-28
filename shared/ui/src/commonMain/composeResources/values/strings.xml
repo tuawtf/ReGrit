@@ -128,4 +128,7 @@
     <string name="ai_not_configured">Enable AI and set your API key in Settings &gt; AI</string>
     <string name="scan_no_tasks">No tasks found in image</string>
     <string name="scan_failed">Scan failed</string>
+    <string name="scan_intro_title">Scan Tasks from Paper</string>
+    <string name="scan_intro_desc">Take a photo of your handwritten or printed list and AI will extract each item for you.</string>
+    <string name="scan_start">Start</string>
 </resources>

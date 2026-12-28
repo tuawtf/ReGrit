@@ -74,6 +74,7 @@ actual fun TaskUpsertSheet(
     val scanFailedText = stringResource(Res.string.scan_failed)
 
     var showDateTimePicker by rememberSaveable { mutableStateOf(false) }
+    var showScanIntroSheet by rememberSaveable { mutableStateOf(false) }
     var isScanning by rememberSaveable { mutableStateOf(false) }
     var scanError by rememberSaveable { mutableStateOf<String?>(null) }
     var scannedTasks by rememberSaveable { mutableStateOf<List<String>>(emptyList()) }
@@ -176,29 +177,37 @@ actual fun TaskUpsertSheet(
             scannedTasks = emptyList()
             scanError = null
         },
-        onScanClick = {
-            scope.launch {
-                val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
-                val apiKey = settingsDatastore.getAiApiKeyFlow().first()
-                if (!aiEnabled || apiKey.isBlank()) {
-                    scanError = notConfiguredText
-                    return@launch
-                }
-                scanError = null
-                val imageDir = File(context.cacheDir, "camera_images").apply { mkdirs() }
-                val photoFile = File(imageDir, "scan_${System.currentTimeMillis()}.jpg")
-                val uri =
-                    FileProvider.getUriForFile(
-                        context,
-                        "${context.packageName}.fileprovider",
-                        photoFile,
-                    )
-                pendingPhotoUri = uri
-                cameraLauncher.launch(uri)
-            }
-        },
+        onScanClick = { showScanIntroSheet = true },
         modifier = modifier,
     )
+
+    if (showScanIntroSheet) {
+        TaskScanIntroSheet(
+            onDismissRequest = { showScanIntroSheet = false },
+            onStartClick = {
+                showScanIntroSheet = false
+                scope.launch {
+                    val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
+                    val apiKey = settingsDatastore.getAiApiKeyFlow().first()
+                    if (!aiEnabled || apiKey.isBlank()) {
+                        scanError = notConfiguredText
+                        return@launch
+                    }
+                    scanError = null
+                    val imageDir = File(context.cacheDir, "camera_images").apply { mkdirs() }
+                    val photoFile = File(imageDir, "scan_${System.currentTimeMillis()}.jpg")
+                    val uri =
+                        FileProvider.getUriForFile(
+                            context,
+                            "${context.packageName}.fileprovider",
+                            photoFile,
+                        )
+                    pendingPhotoUri = uri
+                    cameraLauncher.launch(uri)
+                }
+            },
+        )
+    }
 }
 
 private suspend fun readCompressedJpeg(context: Context, uri: Uri): ByteArray? =

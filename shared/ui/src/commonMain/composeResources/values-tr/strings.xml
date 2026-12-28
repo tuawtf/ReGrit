@@ -128,4 +128,7 @@
     <string name="ai_not_configured">Lütfen Ayarlar &gt; Yapay Zeka kısmından API anahtarını girip etkinleştirin</string>
     <string name="scan_no_tasks">Görselde görev bulunamadı</string>
     <string name="scan_failed">Tarama başarısız</string>
+    <string name="scan_intro_title">Kağıttan Görevleri Aktar</string>
+    <string name="scan_intro_desc">Kağıda yazdığınız maddelerin fotoğrafını çekin, yapay zeka her maddeyi tek tek görev olarak çıkarsın.</string>
+    <string name="scan_start">Başla</string>
 </resources>
