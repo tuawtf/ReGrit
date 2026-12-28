@@ -25,6 +25,7 @@ import android.net.Uri
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,56 +102,66 @@ actual fun TaskUpsertSheet(
                 Toast.makeText(context, "Notification permission denied", Toast.LENGTH_SHORT).show()
         }
 
+    fun processScannedImage(imageUri: Uri) {
+        isScanning = true
+        scanError = null
+        scannedTasks = emptyList()
+
+        scope.launch {
+            val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
+            val baseUrl = settingsDatastore.getAiBaseUrlFlow().first()
+            val apiKey = settingsDatastore.getAiApiKeyFlow().first()
+            val model = settingsDatastore.getAiModelFlow().first()
+
+            if (!aiEnabled || apiKey.isBlank()) {
+                isScanning = false
+                scanError = notConfiguredText
+                return@launch
+            }
+
+            val imageBytes = readCompressedJpeg(context, imageUri)
+            if (imageBytes == null) {
+                isScanning = false
+                scanError = scanFailedText
+                return@launch
+            }
+
+            val result =
+                scanTasksFromImage(
+                    baseUrl = baseUrl,
+                    apiKey = apiKey,
+                    model = model,
+                    imageBytes = imageBytes,
+                )
+
+            isScanning = false
+            result.fold(
+                onSuccess = { items ->
+                    if (items.isEmpty()) {
+                        scanError = noTasksText
+                    } else {
+                        scannedTasks = items
+                    }
+                },
+                onFailure = { err -> scanError = "$scanFailedText: ${err.message ?: ""}".trim() },
+            )
+        }
+    }
+
     val cameraLauncher =
         rememberLauncherForActivityResult(contract = ActivityResultContracts.TakePicture()) {
             success ->
             val photoUri = pendingPhotoUri
-            if (!success || photoUri == null) return@rememberLauncherForActivityResult
+            if (success && photoUri != null) {
+                processScannedImage(photoUri)
+            }
+        }
 
-            isScanning = true
-            scanError = null
-            scannedTasks = emptyList()
-
-            scope.launch {
-                val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
-                val baseUrl = settingsDatastore.getAiBaseUrlFlow().first()
-                val apiKey = settingsDatastore.getAiApiKeyFlow().first()
-                val model = settingsDatastore.getAiModelFlow().first()
-
-                if (!aiEnabled || apiKey.isBlank()) {
-                    isScanning = false
-                    scanError = notConfiguredText
-                    return@launch
-                }
-
-                val imageBytes = readCompressedJpeg(context, photoUri)
-                if (imageBytes == null) {
-                    isScanning = false
-                    scanError = scanFailedText
-                    return@launch
-                }
-
-                val result =
-                    scanTasksFromImage(
-                        baseUrl = baseUrl,
-                        apiKey = apiKey,
-                        model = model,
-                        imageBytes = imageBytes,
-                    )
-
-                isScanning = false
-                result.fold(
-                    onSuccess = { items ->
-                        if (items.isEmpty()) {
-                            scanError = noTasksText
-                        } else {
-                            scannedTasks = items
-                        }
-                    },
-                    onFailure = { err ->
-                        scanError = "$scanFailedText: ${err.message ?: ""}".trim()
-                    },
-                )
+    val galleryLauncher =
+        rememberLauncherForActivityResult(contract = ActivityResultContracts.PickVisualMedia()) {
+            uri ->
+            if (uri != null) {
+                processScannedImage(uri)
             }
         }
 
@@ -184,7 +195,22 @@ actual fun TaskUpsertSheet(
     if (showScanIntroSheet) {
         TaskScanIntroSheet(
             onDismissRequest = { showScanIntroSheet = false },
-            onStartClick = {
+            onGalleryClick = {
+                showScanIntroSheet = false
+                scope.launch {
+                    val aiEnabled = settingsDatastore.getAiEnabledFlow().first()
+                    val apiKey = settingsDatastore.getAiApiKeyFlow().first()
+                    if (!aiEnabled || apiKey.isBlank()) {
+                        scanError = notConfiguredText
+                        return@launch
+                    }
+                    scanError = null
+                    galleryLauncher.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                }
+            },
+            onCameraClick = {
                 showScanIntroSheet = false
                 scope.launch {
                     val aiEnabled = settingsDatastore.getAiEnabledFlow().first()

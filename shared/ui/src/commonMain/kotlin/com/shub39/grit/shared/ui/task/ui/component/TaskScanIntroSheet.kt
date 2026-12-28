@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,12 +19,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -39,22 +42,27 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.shub39.grit.shared.ui.components.GritBottomSheet
 import com.shub39.grit.shared.ui.theme.flexFontEmphasis
 import com.shub39.grit.shared.ui.theme.flexFontRounded
 import grit.shared.ui.generated.resources.Res
 import grit.shared.ui.generated.resources.ai
+import grit.shared.ui.generated.resources.camera
+import grit.shared.ui.generated.resources.photo_library
+import grit.shared.ui.generated.resources.scan_from_gallery
 import grit.shared.ui.generated.resources.scan_intro_desc
 import grit.shared.ui.generated.resources.scan_intro_title
-import grit.shared.ui.generated.resources.scan_start
+import grit.shared.ui.generated.resources.scan_take_photo
 import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.resources.vectorResource
 
 @Composable
 fun TaskScanIntroSheet(
     onDismissRequest: () -> Unit,
-    onStartClick: () -> Unit,
+    onGalleryClick: () -> Unit,
+    onCameraClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     GritBottomSheet(
@@ -89,16 +97,53 @@ fun TaskScanIntroSheet(
                 modifier = Modifier.padding(horizontal = 8.dp),
             )
 
-            Button(
-                onClick = onStartClick,
-                modifier = Modifier.fillMaxWidth().height(ButtonDefaults.MediumContainerHeight),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = stringResource(Res.string.scan_start),
-                    style =
-                        ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight)
-                            .copy(fontFamily = flexFontRounded()),
-                )
+                OutlinedButton(
+                    onClick = onGalleryClick,
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    modifier =
+                        Modifier.weight(1f).height(ButtonDefaults.MediumContainerHeight),
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.photo_library),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(Res.string.scan_from_gallery),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style =
+                            ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight)
+                                .copy(fontFamily = flexFontRounded()),
+                    )
+                }
+
+                Button(
+                    onClick = onCameraClick,
+                    contentPadding = PaddingValues(horizontal = 12.dp),
+                    modifier =
+                        Modifier.weight(1f).height(ButtonDefaults.MediumContainerHeight),
+                ) {
+                    Icon(
+                        imageVector = vectorResource(Res.drawable.camera),
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(Res.string.scan_take_photo),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style =
+                            ButtonDefaults.textStyleFor(ButtonDefaults.MediumContainerHeight)
+                                .copy(fontFamily = flexFontRounded()),
+                    )
+                }
             }
         }
     }

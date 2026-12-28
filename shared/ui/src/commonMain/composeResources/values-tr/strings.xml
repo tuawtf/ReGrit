@@ -131,4 +131,6 @@
     <string name="scan_intro_title">Kağıttan Görevleri Aktar</string>
     <string name="scan_intro_desc">Kağıda yazdığınız maddelerin fotoğrafını çekin, yapay zeka her maddeyi tek tek görev olarak çıkarsın.</string>
     <string name="scan_start">Başla</string>
+    <string name="scan_from_gallery">Galeriden Seç</string>
+    <string name="scan_take_photo">Fotoğraf Çek</string>
 </resources>
