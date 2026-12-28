@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.5.8-regrit
+- Changed package name to `com.regrit.wtf` and updated launcher icon symbol to white on `#741518`
+- Added AI Settings page (Enable AI, Base URL, API Key, Model, and Test Connection) above Look and Feel
+- Added camera scan button in Add Task sheet to extract tasks from paper photos using AI
+
 ## 6.5.7-regrit
 - Added Time of Day selector (*Anytime / Morning / Afternoon / Evening*) for habits
 - Customized app name, launcher icon background, Settings, and About screen for ReGrit
