@@ -29,7 +29,7 @@ data class HabitState(
     val showHabitAddSheet: Boolean = false,
     val editState: Boolean = false,
     val habitCategories: List<HabitCategory> = emptyList(),
-    val selectedFilter: HabitFilter = HabitFilter.Today,
+    val selectedFilter: HabitFilter = HabitFilter.CurrentTime,
     val analyticsCategoryId: Long? = null,
     val compactHabitView: Boolean = false,
     val is24Hr: Boolean = false,

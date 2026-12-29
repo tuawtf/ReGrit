@@ -16,16 +16,35 @@
  */
 package com.shub39.grit.shared.ui.habit
 
+import com.shub39.grit.core.habits.HabitTimeOfDay
 import com.shub39.grit.core.habits.HabitWithAnalytics
 import com.shub39.grit.core.now
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
+
+fun currentHabitTimeOfDay(): HabitTimeOfDay =
+    when (LocalDateTime.now().hour) {
+        in 5..11 -> HabitTimeOfDay.MORNING
+        in 12..17 -> HabitTimeOfDay.AFTERNOON
+        else -> HabitTimeOfDay.EVENING
+    }
 
 fun List<HabitWithAnalytics>.filterByCategory(categoryId: Long?): List<HabitWithAnalytics> =
     if (categoryId == null) this else filter { it.habit.categoryId == categoryId }
 
 fun List<HabitWithAnalytics>.filterBy(habitFilter: HabitFilter): List<HabitWithAnalytics> =
     when (habitFilter) {
+        HabitFilter.CurrentTime -> {
+            val today = LocalDate.now().dayOfWeek
+            val currentTime = currentHabitTimeOfDay()
+            filter {
+                    today in it.habit.days &&
+                        (it.habit.timeOfDay == currentTime ||
+                            it.habit.timeOfDay == HabitTimeOfDay.ANYTIME)
+                }
+                .sortedBy { if (it.habit.timeOfDay == currentTime) 0 else 1 }
+        }
         HabitFilter.All -> this
         HabitFilter.Today -> filter { LocalDate.now().dayOfWeek in it.habit.days }
         is HabitFilter.Category -> filter { it.habit.categoryId == habitFilter.categoryId }

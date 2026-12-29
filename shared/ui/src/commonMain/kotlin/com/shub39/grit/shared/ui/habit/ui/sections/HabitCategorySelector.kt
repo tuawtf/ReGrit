@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import com.shub39.grit.shared.ui.habit.HabitFilter
 import com.shub39.grit.shared.ui.habit.HabitState
 import com.shub39.grit.shared.ui.habit.HabitsAction
+import com.shub39.grit.shared.ui.habit.currentHabitTimeOfDay
+import com.shub39.grit.shared.ui.habit.ui.component.toStringRes
 import grit.shared.ui.generated.resources.Res
 import grit.shared.ui.generated.resources.add
 import grit.shared.ui.generated.resources.all
@@ -50,11 +52,23 @@ internal fun HabitCategorySelector(
     onEditCategoriesClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val currentTimeOfDay = currentHabitTimeOfDay()
+
     LazyRow(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         contentPadding = PaddingValues(vertical = 8.dp, horizontal = 16.dp),
     ) {
+        item {
+            ToggleButton(
+                checked = state.selectedFilter == HabitFilter.CurrentTime,
+                onCheckedChange = { onAction(HabitsAction.ChangeFilter(HabitFilter.CurrentTime)) },
+                enabled = enabled,
+            ) {
+                Text(text = stringResource(currentTimeOfDay.toStringRes()))
+            }
+        }
+
         item {
             ToggleButton(
                 checked = state.selectedFilter == HabitFilter.Today,

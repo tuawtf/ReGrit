@@ -17,6 +17,8 @@
 package com.shub39.grit.shared.ui.habit
 
 sealed interface HabitFilter {
+    data object CurrentTime : HabitFilter
+
     data object Today : HabitFilter
 
     data object All : HabitFilter
