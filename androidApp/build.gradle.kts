@@ -25,8 +25,8 @@ plugins {
 }
 
 val appName = "ReGrit"
-val appVersionCode = 6582
-val appVersionName = "6.5.8-regrit-Beta2"
+val appVersionCode = 6583
+val appVersionName = "6.5.8-regrit-Beta3"
 
 val gitHash = execute("git", "rev-parse", "HEAD").take(7)
 
