@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.5.9-regrit
+- Added current time-of-day (*Morning / Afternoon / Evening*) as the first habit filter tab, prioritizing habits for the current time of day followed by *Anytime* habits for today
+- Improved AI task scanner with animated intro sheet, **From Gallery** and **Take Photo** actions, and bullet-focused prompt
+
 ## 6.5.8-regrit-Beta3
 - Added current time-of-day (*Morning / Afternoon / Evening*) as the first habit filter tab, prioritizing habits for the current time of day followed by *Anytime* habits for today
 
